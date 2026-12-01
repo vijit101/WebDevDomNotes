@@ -61,6 +61,9 @@ nav button{
     padding: var(--paddingMedium) var(--PaddingLarge);
     cursor: pointer;
     border-radius: var(--borderRadMedium) ;
+}
 
+section{
+    padding: var(--sectionPadding);
 }
 
