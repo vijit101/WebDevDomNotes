@@ -39,7 +39,7 @@ function MakeNewTask() {
   });
 
   editButton.addEventListener("click", () => {
-    taskInputBox.value = taskPara.value;
+    taskInputBox.value = taskPara.innerHTML;
     cardElement.removeChild(taskPara);
     cardElement.appendChild(taskInputBox);
     cardElement.removeChild(saveButton);
@@ -55,11 +55,12 @@ function MakeNewTask() {
   cardElement.appendChild(editButton);
   InitalColumn.appendChild(cardElement);
 
-  UpdateTaskCount(".todocount");
+  UpdateTaskCount(".todo");
 }
 
-function UpdateTaskCount(className) {
-  let allCards = document.querySelectorAll(".cardElement");
-  let todoCount = document.querySelector(className);
-  todoCount.innerText = "Count : " + allCards.length;
+function UpdateTaskCount(columnClassName) {
+  let SelectedCol = document.querySelector(columnClassName);
+  let count = SelectedCol.querySelector(".right");
+  let allCards = SelectedCol.querySelectorAll(".cardElement");
+  count.innerText = "Count : " + allCards.length;
 }
