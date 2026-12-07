@@ -106,7 +106,7 @@ section{
 }
 
 p{
-    color: white;
+    color: black;
     font-size: 14px;
     padding: var(--paddingMedium);
     display: block;
