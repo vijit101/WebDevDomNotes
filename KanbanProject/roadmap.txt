@@ -1,0 +1,23 @@
+KANBAN PROJECT - NEXT FEATURES & TOPICS CHECKLIST
+==================================================
+
+1. Font Awesome CDN Icons (External Library)
+   - Add the Font Awesome CDN in index.html <head>.
+   - Replace/enhance "Add New task", "save", and "Edit" with icons.
+   - Add a Trash (Delete) icon to each card.
+
+2. Button :hover + Column Drag Highlight (CSS :hover & classList.toggle/remove)
+   - Add :hover color/scale transitions on .button and .cardElement in style.css.
+   - Add dragenter and dragleave on .task-column in script.js to add/remove a .drag-over highlight class (and remove it on drop).
+
+3. Centered "Add Task" Modal + Keyboard Shortcuts (position: fixed/absolute & keydown)
+   - Clicking "Add New task" opens a modal overlay (with task input + priority color options) instead of spawning an input directly in .todo.
+   - Listen for keydown: Enter submits the new task to To Do, Escape closes the modal.
+
+4. A tasks State Array + Card Deletion (.findIndex() & .splice())
+   - Keep a tasks = [] array of { id, text, column, priority }.
+   - When the Trash icon is clicked, remove the card from the DOM, find it in tasks via .findIndex(), remove it with .splice(), and update the column count.
+
+5. Priority Color Tag + Nav Filter (.filter(), .forEach(), dblclick)
+   - Add a colored priority strip on each card (clicking it cycles priority).
+   - Add priority color buttons in <nav>: clicking one filters the board using .filter() + .forEach(), and double-clicking (dblclick) resets to show all cards.
