@@ -6,6 +6,7 @@
 
 :root
 {
+     /* main variables */
     --myBgClr : black;
     --mainTextColor:  rgb(221, 199, 160);
 
@@ -23,6 +24,15 @@
     --PaddingXL : 20px;
     --PaddingXXL : 30px;
 
+    /* margin variables  */
+    
+    --marginSmall : 5px;
+    --marginMedium : 10px ;
+    --marginLarge : 15px;
+    --marginXL : 20px;
+    --marginXXL : 30px;
+
+
     /* border radius  variables  */
    
     --borderRadSmall : 5px;
@@ -30,6 +40,14 @@
     --borderRadLarge : 15px;
     --borderRadXL : 20px;
     --borderRadXXL : 30px;
+
+     /* column  variables  */
+    --columnWidth : 500px;
+    --columnHeight : 100vh;
+    --columnBgColor : rgb(22, 21, 20);
+    --columnBorder : rgb(46, 43, 39);
+   
+
 }
 
 html{
@@ -65,5 +83,25 @@ nav button{
 
 section{
     padding: var(--sectionPadding);
+}
+
+.board{
+    display : flex;
+    
+}
+
+
+.task-column{
+    width: var(--columnWidth);
+    height: var(--columnHeight);
+    margin: var(--marginMedium);
+    padding: var(--paddingMedium);
+    background-color: var(--columnBgColor);
+    border: 2px dotted var(--columnBorder);
+}
+
+.column-heading{
+    display: flex;
+    justify-content: space-between;
 }
 
