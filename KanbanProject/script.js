@@ -3,25 +3,35 @@ newTaskBtn.addEventListener("click", MakeNewTask);
 
 function MakeNewTask() {
   //console.log("click worked");
-
+  // get the column to add the card to
   let InitalColumn = document.querySelector(".todo");
+
+  //create card
   let cardElement = document.createElement("div");
   cardElement.classList.add("cardElement");
+
+  // create input box for the task
   let taskInputBox = document.createElement("input");
   taskInputBox.setAttribute("type", "text");
   taskInputBox.id = "taskInputBox";
   taskInputBox.name = "Task Name";
   taskInputBox.placeholder = "Enter the Task";
 
+  // save button
   let saveButton = document.createElement("button");
   saveButton.classList.add("button");
   saveButton.innerText = "save";
+
+  // edit button
   let editButton = document.createElement("button");
   editButton.classList.add("button");
   editButton.innerText = "Edit";
   editButton.disabled = true;
+
+  // para
   let taskPara = document.createElement("p");
 
+  // on click logic for save button
   saveButton.addEventListener("click", () => {
     if (taskInputBox.value.trim() === "") return;
     taskPara.innerText = taskInputBox.value;
@@ -38,21 +48,15 @@ function MakeNewTask() {
     editButton.disabled = false;
   });
 
+  // on click for edit button
   editButton.addEventListener("click", () => {
     taskInputBox.value = taskPara.innerHTML;
-    cardElement.removeChild(taskPara);
-    cardElement.appendChild(taskInputBox);
-    cardElement.removeChild(saveButton);
-    cardElement.removeChild(editButton);
-    cardElement.appendChild(editButton);
-    cardElement.appendChild(saveButton);
+    taskPara.replaceWith(taskInputBox);
     saveButton.disabled = false;
     editButton.disabled = true;
   });
 
-  cardElement.appendChild(taskInputBox);
-  cardElement.appendChild(saveButton);
-  cardElement.appendChild(editButton);
+  cardElement.append(taskInputBox, saveButton, editButton);
   InitalColumn.appendChild(cardElement);
 
   UpdateTaskCount(".todo");
