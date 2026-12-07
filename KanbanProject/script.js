@@ -1,14 +1,35 @@
 let newTaskBtn = document.querySelector("button");
 newTaskBtn.addEventListener("click", MakeNewTask);
 
+let InitalColumn = document.querySelector(".todo");
+let allColumns = document.querySelectorAll(".task-column");
+let cardcount = 0;
+for (let i = 0; i < allColumns.length; i++) {
+  allColumns[i].addEventListener("dragover", (e) => {
+    e.preventDefault();
+  });
+
+  allColumns[i].addEventListener("drop", (e) => {
+    e.preventDefault();
+    const id = e.dataTransfer.getData("text/plain");
+    const draggedElement = document.getElementById(id);
+    allColumns[i].appendChild(draggedElement);
+
+    for (let j = 0; j < allColumns.length; j++) {
+      UpdateTaskCount(allColumns[j]);
+    }
+  });
+}
+
 function MakeNewTask() {
   //console.log("click worked");
   // get the column to add the card to
-  let InitalColumn = document.querySelector(".todo");
 
   //create card
   let cardElement = document.createElement("div");
   cardElement.classList.add("cardElement");
+  cardElement.id = "card" + cardcount;
+  cardcount++;
 
   // create input box for the task
   let taskInputBox = document.createElement("input");
@@ -59,12 +80,17 @@ function MakeNewTask() {
   cardElement.append(taskInputBox, saveButton, editButton);
   InitalColumn.appendChild(cardElement);
 
-  UpdateTaskCount(".todo");
+  cardElement.draggable = true;
+  cardElement.addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", e.target.id);
+    let cardElemParent = cardElement.parentElement;
+  });
+
+  UpdateTaskCount(cardElement.parentElement);
 }
 
-function UpdateTaskCount(columnClassName) {
-  let SelectedCol = document.querySelector(columnClassName);
-  let count = SelectedCol.querySelector(".right");
-  let allCards = SelectedCol.querySelectorAll(".cardElement");
+function UpdateTaskCount(cardParent) {
+  let count = cardParent.querySelector(".right");
+  let allCards = cardParent.querySelectorAll(".cardElement");
   count.innerText = "Count : " + allCards.length;
 }
