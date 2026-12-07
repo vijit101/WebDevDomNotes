@@ -71,7 +71,7 @@ nav{
     justify-content: space-between;
 }
 
-nav button{
+.button{
     background-color: var(--buttonBgClr);
     color: var(--buttonTextClr);
     border: 1px solid var(--buttonBorderClr);
@@ -87,7 +87,7 @@ section{
 
 .board{
     display : flex;
-    
+
 }
 
 
@@ -105,3 +105,16 @@ section{
     justify-content: space-between;
 }
 
+p{
+    color: white;
+    font-size: 14px;
+    padding: var(--paddingMedium);
+    display: block;
+}
+
+.cardElement{
+    padding: var(--paddingMedium);
+    width: auto;
+    margin: var(--marginSmall) auto;
+    background-color: antiquewhite;
+}
