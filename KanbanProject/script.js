@@ -1,4 +1,6 @@
-let newTaskBtn = document.querySelector("button");
+const priorities = ["low", "medium", "high"];
+
+let newTaskBtn = document.querySelector(".addTaskButton");
 newTaskBtn.addEventListener("click", MakeNewTask);
 
 let InitalColumn = document.querySelector(".todo");
@@ -61,6 +63,11 @@ function MakeNewTask() {
   deleteButton.classList.add("button");
   deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i> delete';
 
+  let priorityDotBtn = document.createElement("button");
+  priorityDotBtn.classList.add("priorityDot");
+  let priorityIdx = 0;
+  priorityDotBtn.classList.add(priorities[priorityIdx]);
+
   // para
   let taskPara = document.createElement("p");
 
@@ -97,7 +104,21 @@ function MakeNewTask() {
     UpdateTaskCount(parentCol);
   });
 
-  cardElement.append(taskInputBox, saveButton, editButton, deleteButton);
+  priorityDotBtn.addEventListener("click", () => {
+    priorityDotBtn.classList.remove(priorities[priorityIdx]);
+    priorityIdx = (priorityIdx + 1) % priorities.length;
+    priorityDotBtn.classList.add(priorities[priorityIdx]);
+    priorityDotBtn.title = "Priority: " + priorities[priorityIdx];
+  });
+
+  cardElement.append(
+    priorityDotBtn,
+
+    taskInputBox,
+    saveButton,
+    editButton,
+    deleteButton,
+  );
   InitalColumn.appendChild(cardElement);
   taskInputBox.focus();
   cardElement.draggable = true;

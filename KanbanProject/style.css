@@ -49,7 +49,10 @@
     --columnBgColorDrag : rgba(22, 21, 20, 0.526);
     --columnBorder : rgb(46, 43, 39);
 
-   
+       /* priority dot variables */
+    --priorityLow: #4caf7d;
+    --priorityMedium: #e0a96d;
+    --priorityHigh: #e06c75;
 
 }
 
@@ -135,4 +138,30 @@ p{
     width: auto;
     margin: var(--marginSmall) auto;
     background-color: antiquewhite;
+   
 }
+.filterContainer {
+    display: flex;
+    align-items: center;
+}
+
+.priorityDot{
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid slategray; 
+    cursor: pointer;
+    vertical-align: middle;
+    margin: 2px;
+} 
+
+
+.low {
+    background-color: var(--priorityLow);
+}
+
+.medium {
+    background-color: var(--priorityMedium);
+}
+
+.high {
+    background-color: var(--priorityHigh);
+}
+

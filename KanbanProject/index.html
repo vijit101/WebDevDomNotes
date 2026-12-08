@@ -22,8 +22,25 @@
     <div class="navigationContainer">
       <nav>
         <div class="left"><h1>kanban Board</h1></div>
+        <div class="Center filterContainer">
+          <button
+            class="priorityDot low"
+            data-priority="low"
+            title="Filter: Low"
+          ></button>
+          <button
+            class="priorityDot medium"
+            data-priority="medium"
+            title="Filter: Medium"
+          ></button>
+          <button
+            class="priorityDot high"
+            data-priority="high"
+            title="Filter: High"
+          ></button>
+        </div>
         <div class="right">
-          <button class="button">
+          <button class="button addTaskButton">
             <i class="fa-solid fa-plus"> &nbsp;</i> Add New task
           </button>
         </div>
