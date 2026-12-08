@@ -45,7 +45,10 @@
     --columnWidth : 500px;
     --columnHeight : 100vh;
     --columnBgColor : rgb(22, 21, 20);
+    --columnBgColorHover : rgba(22, 21, 20, 0.526);
+    --columnBgColorDrag : rgba(22, 21, 20, 0.526);
     --columnBorder : rgb(46, 43, 39);
+
    
 
 }
@@ -81,6 +84,11 @@ nav{
     border-radius: var(--borderRadMedium) ;
 }
 
+.button:hover {
+  background-color: #003bb3;
+  transform: translateY(-2px); /* Lifts the button slightly */
+}
+
 section{
     padding: var(--sectionPadding);
 }
@@ -98,6 +106,16 @@ section{
     padding: var(--paddingMedium);
     background-color: var(--columnBgColor);
     border: 2px dotted var(--columnBorder);
+}
+
+.task-column:hover{
+    background: var(--columnBgColorHover);
+    transform: translateY(-2px);
+}
+
+.task-column.drag-over{
+    background-color: var(--columnBgColorDrag);
+    border: 2px dashed rgb(221, 199, 160);
 }
 
 .column-heading{
