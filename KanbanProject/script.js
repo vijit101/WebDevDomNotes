@@ -57,6 +57,11 @@ function MakeNewTask() {
   editButton.innerText = "Edit";
   editButton.disabled = true;
 
+  let deleteButton = document.createElement("button");
+  deleteButton.classList.add("button");
+  deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i>';
+  deleteButton.innerText = "delete";
+
   // para
   let taskPara = document.createElement("p");
 
@@ -71,8 +76,10 @@ function MakeNewTask() {
     cardElement.removeChild(taskInputBox);
     cardElement.removeChild(saveButton);
     cardElement.removeChild(editButton);
+    cardElement.removeChild(deleteButton);
     cardElement.appendChild(editButton);
     cardElement.appendChild(saveButton);
+    cardElement.appendChild(deleteButton);
     saveButton.disabled = true;
     editButton.disabled = false;
   });
@@ -85,7 +92,13 @@ function MakeNewTask() {
     editButton.disabled = true;
   });
 
-  cardElement.append(taskInputBox, saveButton, editButton);
+  deleteButton.addEventListener("click", () => {
+    let parentCol = cardElement.parentElement;
+    cardElement.remove();
+    UpdateTaskCount(parentCol);
+  });
+
+  cardElement.append(taskInputBox, saveButton, editButton, deleteButton);
   InitalColumn.appendChild(cardElement);
 
   cardElement.draggable = true;
@@ -96,6 +109,16 @@ function MakeNewTask() {
 
   UpdateTaskCount(cardElement.parentElement);
 }
+
+// making shortcuts
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.shiftKey && e.key.toLowerCase() === "n") {
+    e.preventDefault();
+    MakeNewTask();
+  }
+});
 
 function UpdateTaskCount(cardParent) {
   let count = cardParent.querySelector(".right");
