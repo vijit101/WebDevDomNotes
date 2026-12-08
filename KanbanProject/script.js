@@ -59,8 +59,7 @@ function MakeNewTask() {
 
   let deleteButton = document.createElement("button");
   deleteButton.classList.add("button");
-  deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i>';
-  deleteButton.innerText = "delete";
+  deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i> delete';
 
   // para
   let taskPara = document.createElement("p");
@@ -100,7 +99,7 @@ function MakeNewTask() {
 
   cardElement.append(taskInputBox, saveButton, editButton, deleteButton);
   InitalColumn.appendChild(cardElement);
-
+  taskInputBox.focus();
   cardElement.draggable = true;
   cardElement.addEventListener("dragstart", (e) => {
     e.dataTransfer.setData("text/plain", e.target.id);
@@ -108,10 +107,18 @@ function MakeNewTask() {
   });
 
   UpdateTaskCount(cardElement.parentElement);
+
+  // shortcut for enter and escape
+  taskInputBox.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      saveButton.click();
+    } else if (e.key === "Escape") {
+      taskInputBox.blur();
+    }
+  });
 }
 
-// making shortcuts
-
+// new task shortcut
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT") return;
   if (e.shiftKey && e.key.toLowerCase() === "n") {
@@ -119,6 +126,25 @@ document.addEventListener("keydown", (e) => {
     MakeNewTask();
   }
 });
+
+// all in one shortcut
+
+// document.addEventListener("keydown", (e) => {
+//   if (e.target.tagName === "INPUT") {
+//     if (e.key === "Enter") {
+//       let card = e.target.closest(".cardElement");
+//       card.querySelector(".save-btn").click();
+//     } else if (e.key === "Escape") {
+//       e.target.blur();
+//     }
+//     return;
+//   }
+
+//   if (e.shiftKey && e.key.toLowerCase() === "n") {
+//     e.preventDefault();
+//     MakeNewTask();
+//   }
+// });
 
 function UpdateTaskCount(cardParent) {
   let count = cardParent.querySelector(".right");
