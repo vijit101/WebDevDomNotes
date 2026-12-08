@@ -6,18 +6,26 @@ let allColumns = document.querySelectorAll(".task-column");
 let cardcount = 0;
 for (let i = 0; i < allColumns.length; i++) {
   allColumns[i].addEventListener("dragover", (e) => {
+    allColumns[i].classList.add("drag-over");
     e.preventDefault();
   });
 
   allColumns[i].addEventListener("drop", (e) => {
-    e.preventDefault();
     const id = e.dataTransfer.getData("text/plain");
     const draggedElement = document.getElementById(id);
+    if (!draggedElement) {
+      return;
+    }
     allColumns[i].appendChild(draggedElement);
 
     for (let j = 0; j < allColumns.length; j++) {
       UpdateTaskCount(allColumns[j]);
     }
+  });
+
+  allColumns[i].addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    allColumns[i].classList.remove("drag-over");
   });
 }
 
