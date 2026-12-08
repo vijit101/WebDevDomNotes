@@ -88,6 +88,7 @@ function MakeNewTask() {
     cardElement.appendChild(deleteButton);
     saveButton.disabled = true;
     editButton.disabled = false;
+    priorityDotBtn.disabled = true;
   });
 
   // on click for edit button
@@ -96,6 +97,7 @@ function MakeNewTask() {
     taskPara.replaceWith(taskInputBox);
     saveButton.disabled = false;
     editButton.disabled = true;
+    priorityDotBtn.disabled = false;
   });
 
   deleteButton.addEventListener("click", () => {
