@@ -1,0 +1,58 @@
+*{
+    border: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    /* padding vars */
+    --paddingSmall : 5px;
+    --paddingMedium : 10px;
+    --paddingLarge : 15px;
+    --paddingXL : 20px;
+    --paddingXXL : 30px;
+
+    /* margin vars */
+    --marginSmall : 5px;
+    --marginMedium : 10px;
+    --marginLarge : 15px;
+    --marginXL : 20px;
+    --marginXXL : 30px;
+
+    /* Border Radius vars */
+    --borderRadiusSmall : 5px;
+    --borderRadiusMedium : 10px;
+    --borderRadiusLarge : 15px;
+    --borderRadiusXL : 20px;
+    --borderRadiusXXL : 30px;
+
+    --navFontClr : rgb(234, 210, 168);
+    /* all body related vars */
+    --bdyBgClr : black;
+}
+
+html,body{
+    font-family: 'Times New Roman', Times, serif;
+    
+}
+
+body{
+    background-color: var(--bdyBgClr);
+    padding: var(--paddingSmall);
+
+}
+
+nav{
+    padding: var(--marginSmall);
+    display: flex;
+    justify-content: space-between;
+    color: var(--navFontClr);
+}
+
+nav>button{
+
+    border-radius: var(--borderRadiusMedium);
+    cursor: pointer;
+    width: 100px;
+    background-color: slategray;
+}
