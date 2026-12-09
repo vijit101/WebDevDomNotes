@@ -1,14 +1,19 @@
 const priorities = ["low", "medium", "high"];
 
+// getting all components needed
 let newTaskBtn = document.querySelector(".addTaskButton");
-newTaskBtn.addEventListener("click", MakeNewTask);
-
 let InitalColumn = document.querySelector(".todo");
 let allColumns = document.querySelectorAll(".task-column");
 let cardcount = 0;
+
+// added make task to new task button
+newTaskBtn.addEventListener("click", MakeNewTask);
+
+// Adding drag events to all columns
 for (let i = 0; i < allColumns.length; i++) {
   allColumns[i].addEventListener("dragover", (e) => {
     allColumns[i].classList.add("drag-over");
+    // adding to do something when dragged over like say bg change etc. something like hover
     e.preventDefault();
   });
 
@@ -59,10 +64,12 @@ function MakeNewTask() {
   editButton.innerText = "Edit";
   editButton.disabled = true;
 
+  //delete button
   let deleteButton = document.createElement("button");
   deleteButton.classList.add("button");
   deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i> delete';
 
+  // priority dot
   let priorityDotBtn = document.createElement("button");
   priorityDotBtn.classList.add("priorityDot");
   let priorityIdx = 0;
@@ -76,9 +83,7 @@ function MakeNewTask() {
     if (taskInputBox.value.trim() === "") return;
     taskPara.innerText = taskInputBox.value;
     taskPara.setAttribute("color", "white");
-
     cardElement.appendChild(taskPara);
-
     cardElement.removeChild(taskInputBox);
     cardElement.removeChild(saveButton);
     cardElement.removeChild(editButton);

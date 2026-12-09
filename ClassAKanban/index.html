@@ -6,15 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kanban Board Clone </title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
 </head>
 
 <body>
     <div class="navigationContainer">
         <nav>
             <div class="left">Kanban Board</div>
-            <div class="right"><button>New Item</button> </div>
+            <div class="right AddNewItem"><button>New Item</button> </div>
         </nav>
     </div>
+
+    <div class="boardContainer">
+        <div class="board">
+            <div class="taskColumn todo">
+                <div class="columnheading">
+                    <div class="left"><i class="fa-solid fa-list-check"></i>&nbsp; To Do</div>
+                    <div class="right">Count</div>
+                </div>
+            </div>
+            <div class="taskColumn inprogress">
+                <div class="columnheading">
+                    <div class="left">In Progress </div>
+                    <div class="right">Count</div>
+                </div>
+            </div>
+            <div class="taskColumn done">
+                <div class="columnheading">
+                    <div class="left">Done</div>
+                    <div class="right">Count</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
