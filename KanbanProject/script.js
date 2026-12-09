@@ -174,3 +174,40 @@ function UpdateTaskCount(cardParent) {
   let allCards = cardParent.querySelectorAll(".cardElement");
   count.innerText = "Count : " + allCards.length;
 }
+
+// Filter cards by priority dot
+let allFilterDotbtns = document.querySelectorAll(
+  ".filterContainer .priorityDot",
+);
+
+for (let i = 0; i < allFilterDotbtns.length; i++) {
+  allFilterDotbtns[i].addEventListener("click", () => {
+    let selectedPriority = allFilterDotbtns[i].dataset.priority;
+
+    for (let j = 0; j < allFilterDotbtns.length; j++) {
+      allFilterDotbtns[j].classList.remove("active");
+    }
+    allFilterDotbtns[i].classList.add("active");
+
+    let allCards = document.querySelectorAll(".cardElement");
+    for (let j = 0; j < allCards.length; j++) {
+      let cardDot = allCards[j].querySelector(".priorityDot");
+      if (cardDot.classList.contains(selectedPriority)) {
+        allCards[j].style.display = "";
+      } else {
+        allCards[j].style.display = "none";
+      }
+    }
+  });
+
+  allFilterDotbtns[i].addEventListener("dblclick", () => {
+    for (let j = 0; j < allFilterDotbtns.length; j++) {
+      allFilterDotbtns[j].classList.remove("active");
+    }
+
+    let allCards = document.querySelectorAll(".cardElement");
+    for (let j = 0; j < allCards.length; j++) {
+      allCards[j].style.display = "";
+    }
+  });
+}
