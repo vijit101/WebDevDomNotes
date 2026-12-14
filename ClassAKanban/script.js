@@ -27,6 +27,16 @@ function AddNewTask() {
   deleteBtn.classList.add("Button");
   deleteBtn.innerText = "Delete";
 
+  let taskName = document.createElement("p");
+  saveBtn.addEventListener("click", () => {
+    taskName.innerText = taskInputBox.value;
+    cardElement.replaceChild(taskName, taskInputBox);
+    saveBtn.disabled = true;
+    editBtn.disabled = false;
+  });
+
+  
+
   cardElement.appendChild(taskInputBox);
   cardElement.appendChild(saveBtn);
   cardElement.appendChild(editBtn);
