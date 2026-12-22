@@ -1,4 +1,5 @@
 const priorities = ["low", "medium", "high"];
+                    // 0.   // 1.    // 2 
 
 // getting all components needed
 let newTaskBtn = document.querySelector(".addTaskButton");
@@ -120,7 +121,6 @@ function MakeNewTask() {
 
   cardElement.append(
     priorityDotBtn,
-
     taskInputBox,
     saveButton,
     editButton,

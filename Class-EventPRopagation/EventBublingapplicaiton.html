@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Propagation Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #grandparent {
+            background-color: lightblue;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        #parent {
+            background-color: lightgreen;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        #child {
+            background-color: lightcoral;
+            padding: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 15px;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eee;
+            text-align: left;
+            min-height: 100px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Event Propagation Demo</h2>
+
+    <p>Click any box to observe event propagation.</p>
+
+    <div id="grandparent">
+        Grandparent
+
+        <div id="parent">
+            Parent
+
+            <div id="child">
+                Child
+            </div>
+
+        </div>
+    </div>
+
+    <button onclick="location.reload()">Reset Demo</button>
+
+    <div id="output">
+        <strong>Console Output:</strong>
+    </div>
+
+
+    <script>
+
+        const grandparent = document.querySelector('#grandparent');
+        const parent = document.querySelector('#parent');
+        const child = document.querySelector('#child');
+        const output = document.querySelector('#output');
+
+        function log(message) {
+            console.log(message);
+
+            const p = document.createElement('p');
+            p.textContent = message;
+            output.appendChild(p);
+        }
+
+        // EVENT CAPTURING
+
+        grandparent.addEventListener('click', function () {
+
+            log('Grandparent - Capturing');
+
+            grandparent.style.border = '5px solid blue';
+
+        }, true);
+
+
+        parent.addEventListener('click', function () {
+
+            log('Parent - Capturing');
+
+            parent.style.border = '5px solid green';
+
+        }, true);
+
+
+        // TARGET EVENT
+
+        child.addEventListener('click', function () {
+
+            log('Child - Target');
+
+            child.style.backgroundColor = 'orange';
+
+        });
+
+
+        // EVENT BUBBLING
+
+        parent.addEventListener('click', function () {
+
+            log('Parent - Bubbling');
+
+        }, false);
+
+
+        grandparent.addEventListener('click', function () {
+
+            log('Grandparent - Bubbling');
+
+        }, false);
+
+    </script>
+
+</body>
+
+</html>

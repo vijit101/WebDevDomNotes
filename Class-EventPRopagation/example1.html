@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubbling</title>
+
+    <style>
+        #grandparent {
+            background-color: lightblue;
+            padding: 40px;
+            cursor: pointer;
+        }
+
+        #parent {
+            background-color: lightgreen;
+            padding: 40px;
+            cursor: pointer;
+        }
+
+        #child {
+            background-color: lightcoral;
+            padding: 40px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="grandparent">
+        Grandparent
+
+        <div id="parent">
+            Parent
+
+            <div id="child">
+                Child
+            </div>
+
+        </div>
+    </div>
+
+    <script src="captureBubbling.js"></script>
+
+</body>
+
+</html>

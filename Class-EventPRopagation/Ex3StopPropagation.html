@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Event Propagation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #grandparent {
+            background-color: lightblue;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        #parent {
+            background-color: lightgreen;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        #child {
+            background-color: lightcoral;
+            padding: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Event Bubbling - stopPropagation()</h2>
+
+    <p>Click any box and observe the console.</p>
+
+    <div id="grandparent">
+        Grandparent
+
+        <div id="parent">
+            Parent
+
+            <div id="child">
+                Child
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const grandparent = document.querySelector('#grandparent');
+        const parent = document.querySelector('#parent');
+        const child = document.querySelector('#child');
+
+        grandparent.addEventListener('click', function (e) {
+            console.log('Grandparent clicked (Bubbling)');
+            grandparent.style.border = '5px solid blue';
+        });
+
+        parent.addEventListener('click', function (e) {
+            console.log('Parent clicked (Bubbling)');
+            parent.style.border = '5px solid green';
+        });
+
+        child.addEventListener('click', function (e) {
+            console.log('Child clicked (Bubbling)');
+
+            child.style.backgroundColor = 'orange';
+
+            e.stopPropagation();
+        });
+
+    </script>
+
+</body>
+
+</html>
